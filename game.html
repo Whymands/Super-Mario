@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./css/game.css" />
+    <script src="./js/game.js" defer></script>
+    <!-- Adicionamos o game.js que conterá a lógica do jogo -->
+    <title>Mario Jump - Jogo</title>
+  </head>
+
+  <body>
+    <!-- A classe 'game-board' foi movida para o body para simplificar -->
+    <div id="game-board" class="game-board">
+      <img src="./mario-jump-images/Esqueci o nome dele .gif.gif" class="clouds" />
+      <!-- Usamos um PNG para as nuvens para controlar a animação via CSS -->
+
+      <img
+        src="./mario-jump-images/mario.gif"
+        id="player"
+        alt="Jogador"
+        style="bottom: 0"
+      />
+      <!-- O 'src' e a classe de pulo serão definidos pelo game.js -->
+
+      <img src="./gifs/koopa-troopa-koopa.gif" class="obstacle pipe" />
+      <!-- Obstáculos com uma classe comum 'obstacle' -->
+
+      <!-- NOVOS ELEMENTOS: Bloco e Moeda -->
+      <img src="./mario-jump-images/coin.webp" id="coin" class="coin" style="display: none;" />
+      <img src="./gifs/200w.gif" id="question-block" class="question-block" />
+      <!-- FIM DOS NOVOS ELEMENTOS -->
+
+
+      <div class="game-hud">
+        <div class="hud-item">
+          <span>Personagem:</span>
+          <span id="character-name">Mario</span>
+        </div>
+        <div class="hud-item">
+          <span>Pontuação:</span>
+          <span id="score">0</span>
+        </div>
+        <div class="hud-item">
+          <span>🪙:</span>
+          <span id="coins">00</span>
+        </div>
+        <button id="back-menu-btn" class="back-menu-btn" title="Voltar ao Menu">
+          ← Menu
+        </button>
+      </div>
+
+      <!-- NOVA TELA DE GAME OVER -->
+      <div id="game-over-screen" style="display: none">
+        <div class="game-over-box">
+          <h2>Game Over</h2>
+          <p>Sua pontuação: <span id="final-score">0</span></p>
+          <div class="game-over-actions">
+            <button id="play-again-btn">Jogar Novamente</button>
+            <button id="back-to-menu-btn-gameover">Voltar ao Menu</button>
+          </div>
+        </div>
+      </div>
+      <!-- FIM DA TELA DE GAME OVER -->
+
+    </div>
+  </body>
+</html>

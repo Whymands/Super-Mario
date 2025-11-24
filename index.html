@@ -1,0 +1,268 @@
+<!--
+    ========================================
+    JOGO MARIO JUMP - ESTRUTURA HTML
+    ========================================
+    
+    Projeto educacional: Jogo do Mario estilo "endless runner"
+    Objetivo: Demonstrar conceitos de HTML5, CSS3 e JavaScript para desenvolvimento de jogos simples
+    
+    NOVAS FUNCIONALIDADES (v2.0):
+    - Menu de seleção de personagens (Mario, Luigi, Peach, Bowser, Yoshi)
+    - Cada personagem com atributos únicos (velocidade, altura de pulo)
+    - HUD com informações do jogo
+    
+    Conceitos abordados:
+    - Estruturação semântica HTML5
+    - Integração de recursos externos (CSS e JavaScript)
+    - Uso de GIFs animados e elementos posicionados
+    - Responsividade básica com viewport
+    - Padrão de estado (menu vs. jogo)
+    
+    Prof. Alexsander Barreto - AlexHolanda.com.br
+    Versão: 2.0 (Menu de Personagens com GIFs)
+    ========================================
+-->
+
+<!DOCTYPE html>
+<!-- 
+    DOCTYPE: Declaração do tipo de documento HTML5
+    Garante que o navegador renderize a página em modo padrão (standards mode)
+-->
+
+<html lang="pt-br">
+  <!-- 
+    Elemento raiz HTML com atributo lang="pt-br"
+    Define o idioma do documento para português brasileiro
+    Importante para: acessibilidade (leitores de tela), SEO e correção ortográfica
+-->
+
+  <head>
+    <!-- 
+        SEÇÃO HEAD: Metadados e recursos do documento
+        Contém informações que não são exibidas diretamente na página
+    -->
+
+    <meta charset="UTF-8" />
+    <!-- 
+        Charset UTF-8: Codificação de caracteres universal
+        Permite uso de caracteres especiais, acentuação e símbolos diversos
+    -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 
+        Viewport: Configuração essencial para responsividade
+        width=device-width: largura se adapta ao dispositivo
+        initial-scale=1.0: zoom inicial de 100%
+    -->
+
+    <link rel="stylesheet" href="./css/menu.css" />
+    <!-- 
+        Link para folha de estilos CSS externa (estilos do jogo)
+        Separação de responsabilidades: HTML (estrutura) | CSS (apresentação)
+        Caminho relativo: ./css/ indica subpasta no mesmo diretório
+    -->
+
+    <script src="./js/menu.js" defer></script>
+    <!-- 
+        Script JavaScript externo com atributo DEFER
+        defer: aguarda o HTML ser totalmente carregado antes de executar
+        Garante que os elementos DOM estejam disponíveis para manipulação
+        Contém toda a lógica do jogo: menu, seleção, física, colisões
+    -->
+
+    <title>Mario Jump - Seleção de Personagem</title>
+    <!-- 
+        Título da página exibido na aba do navegador
+        Importante para SEO e experiência do usuário
+    -->
+  </head>
+
+  <body>
+    <!-- 
+        SEÇÃO BODY: Conteúdo visível da página
+        Todos os elementos que aparecem na tela ficam aqui
+        
+        ESTRUTURA:
+        1. Menu de seleção de personagens (visível inicialmente)
+        2. Game board (oculto, aparece após seleção)
+    -->
+        <!-- ========================================
+     TELA DE SELEÇÃO DE MODO
+     ======================================== -->
+
+<div id="mode-selection-screen" class="mode-selection-screen active">
+  <div class="mode-container">
+    <h1 class="mode-title">🎮 MARIO JUMP</h1>
+    
+    <div class="mode-options">
+      <!-- MODO SINGLE PLAYER -->
+      <div class="mode-card" id="single-mode">
+        <div class="mode-icon">👤</div>
+        <div class="mode-name">SINGLE PLAYER</div>
+        <div class="mode-desc">Jogue sozinho e bata seus próprios recordes</div>
+        <div class="mode-controls">
+          <span>⌨️ Espaço para pular</span>
+          <span>⬇️ Abaixar para desviar</span>
+        </div>
+      </div>
+
+      <!-- MODO MULTIPLAYER -->
+      <div class="mode-card" id="multi-mode">
+        <div class="mode-icon">👥</div>
+        <div class="mode-name">MULTIPLAYER</div>
+        <div class="mode-desc">Desafie um amigo no Modo Espelho</div>
+        <div class="mode-controls">
+          <span>P1: Espaço | P2: ArrowUp</span>
+          <span>Mesmos obstáculos, competição pura!</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="mode-hint">Clique ou pressione ENTER para selecionar</p>
+  </div>
+</div>
+
+<!-- ... resto do HTML ... -->
+
+    <!-- 
+        ========================================
+        MENU DE SELEÇÃO DE PERSONAGEM (TELA INICIAL)
+        ========================================
+        
+        Exibido quando a página carrega
+        Permite ao jogador escolher entre 5 personagens
+        Cada personagem possui atributos únicos que afetam a jogabilidade
+        Usa GIFs animados para prévia dos personagens
+    -->
+    <div id="player-selection-screen" class="screen active">
+      <div class="player-container">
+        <!-- Título principal do jogo na tela inicial -->
+        <h1 class="game-title"></h1>
+        <p class="press-text">Press Start</p>
+      </div>
+    </div>
+
+    <!-- TELA 2: SELEÇÃO DE PERSONAGENS -->
+    <div id="character-menu" class="screen">
+      <div class="menu-container">
+        <h1>🎮 Escolha seu Personagem</h1>
+        
+        <div class="menu-content">
+          <!-- GRID DE PERSONAGENS PEQUENOS À ESQUERDA -->
+          <div class="characters-grid-left">
+            <div class="character-card-small" data-character="mario" tabindex="0">
+              <img src="gifs/x82d4vR-unscreen.gif" alt="Mario" />
+            </div>
+            <div class="character-card-small" data-character="luigi" tabindex="0">
+              <img src="gifs/e549b1e2cb82f0b15f69eb6f57ba75-unscreen.gif" alt="Luigi" />
+            </div>
+            <div class="character-card-small" data-character="peach" tabindex="0">
+              <img src="gifs/peach-smash-unscreen.gif" alt="Peach" />
+            </div>
+            <div class="character-card-small" data-character="bowser" tabindex="0">
+              <img src="gifs/source.gif" alt="Bowser" />
+            </div>
+            <div class="character-card-small" data-character="yoshi" tabindex="0">
+              <img src="gifs/fe001d1374b0e886c11d5d42d181bf-unscreen.gif" alt="Yoshi" />
+            </div>
+          </div>
+
+          <!-- VISUALIZAÇÃO GRANDE À DIREITA -->
+          <div class="character-cards-container">
+            
+            <!-- CARD MARIO -->
+            <div class="character-preview" data-character="mario">
+              <div class="preview-image">
+                <img src="gifs/x82d4vR-unscreen.gif" alt="Mario" />
+              </div>
+              <h2 class="preview-name">El Mama Mia</h2>
+              <p class="preview-desc">Vai te pegar atrás do ármario</p>
+              <button class="select-btn" data-select="mario">SELECIONAR</button>
+            </div>
+
+            <!-- CARD LUIGI -->
+            <div class="character-preview" data-character="luigi">
+              <div class="preview-image">
+                <img src="gifs/e549b1e2cb82f0b15f69eb6f57ba75-unscreen.gif" alt="Luigi" />
+              </div>
+              <h2 class="preview-name">O Mario Verde</h2>
+              <p class="preview-desc">Ninguém escolhe e nem lembra dele</p>
+              <button class="select-btn" data-select="luigi">SELECIONAR</button>
+            </div>
+
+            <!-- CARD PEACH -->
+            <div class="character-preview" data-character="peach">
+              <div class="preview-image">
+                <img src="gifs/peach-smash-unscreen.gif" alt="Peach" />
+              </div>
+              <h2 class="preview-name">A Sequestrada</h2>
+              <p class="preview-desc">É sequestrada em todo jogo</p>
+              <button class="select-btn" data-select="peach">SELECIONAR</button>
+            </div>
+
+            <!-- CARD BOWSER -->
+            <div class="character-preview" data-character="bowser">
+              <div class="preview-image">
+                <img src="gifs/source.gif" alt="Bowser" />
+              </div>
+              <h2 class="preview-name">O Gado Master</h2>
+              <p class="preview-desc"> Um dia a Peach vai me amar </p>
+              <button class="select-btn" data-select="bowser">SELECIONAR</button>
+            </div>
+
+            <!-- CARD YOSHI -->
+            <div class="character-preview" data-character="yoshi">
+              <div class="preview-image">
+                <img src="gifs/fe001d1374b0e886c11d5d42d181bf-unscreen.gif" alt="Yoshi" />
+              </div>
+              <h2 class="preview-name">O Sacrificio</h2>
+              <p class="preview-desc"> Se não sabe pular, não me pega</p>
+              <button class="select-btn" data-select="yoshi">SELECIONAR</button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Fim do character-menu -->
+
+    <!-- 
+    ========================================
+    FLUXO DO JOGO (v2.0):
+    
+    1. Página carrega com menu de seleção visível
+    2. Jogador clica em um personagem (ex: Luigi)
+    3. Menu se oculta (display: none)
+    4. Game board aparece (display: block)
+    5. GIF do player muda para luigi.gif
+    6. Atributos do Luigi afetam a física do jogo (pulo mais alto)
+    7. CSS anima os elementos GIF (nuvens, cano)
+    8. JavaScript detecta tecla pressionada e executa pulo com força variável
+    9. Loop JavaScript verifica colisões a cada 10ms
+    10. Game over quando personagem colide com o cano
+    11. Jogador retorna ao menu para nova partida
+    
+    FÍSICADO JOGO POR PERSONAGEM (GIF com comportamento diferente):
+    - Mario: Equilibrado (150px jump, 600ms duration) - mario.gif
+    - Luigi: Pulo Alto (180px jump, 700ms duration) - luigi.gif
+    - Peach: Rápida (140px jump, 550ms duration) - peach.gif
+    - Bowser: Poderoso (190px jump, 750ms duration) - bowser.gif
+    - Yoshi: Ágil (160px jump, 620ms duration) - yoshi.gif
+    
+    ESTRUTURA DE GIFS NECESSÁRIOS:
+    ./mario-jump-images/
+    ├── mario.gif (personagem no jogo)
+    ├── luigi.gif
+    ├── peach.gif
+    ├── bowser.gif
+    ├── yoshi.gif
+    ├── clouds.gif (ou .png)
+    ├── pipe.gif (ou .png)
+    └── game-over.gif (opcional)
+    
+    Prof. Alexsander Barreto - AlexHolanda.com.br
+    Versão: 2.0 (Menu de Personagens com GIFs)
+    ========================================
+    -->
+  </body>
+</html>
